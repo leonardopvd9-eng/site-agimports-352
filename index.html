@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AG Imports | Cheirinhos Premium para Carro</title>
-<meta name="description" content="Sinta o cheirinho de carro novo! Os melhores aromas para transformar seu veículo em um verdadeiro luxo. Varejo e atacado para todo o Brasil.">
+<meta name="description" content="Sinta o cheirinho de carro novo! Vitrine virtual com os melhores aromas para transformar seu veículo em um verdadeiro luxo. Varejo e atacado para todo o Brasil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -34,11 +34,18 @@
 <style>
   html { scroll-behavior: smooth; }
   body { font-family: 'Inter', sans-serif; }
-  .fade-up { opacity: 0; transform: translateY(24px); transition: all .7s ease; }
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
   .fade-up.show { opacity: 1; transform: none; }
   .gold-text { background: linear-gradient(90deg,#E0BC6A,#C9A24B,#F0D58C); -webkit-background-clip: text; background-clip: text; color: transparent; }
   @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.6);} 70% { box-shadow: 0 0 0 18px rgba(37,211,102,0);} 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0);} }
   .wa-pulse { animation: pulseRing 2s infinite; }
+  .clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .chip-active { background: linear-gradient(90deg,#E0BC6A,#C9A24B); color: #0B1220; border-color: transparent; box-shadow: 0 10px 30px -5px rgba(201,162,75,.45); }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  @keyframes popIn { from { opacity: 0; transform: scale(.96) translateY(10px);} to { opacity: 1; transform: none;} }
+  .pop-in { animation: popIn .25s ease; }
+  body.lock { overflow: hidden; }
 </style>
 </head>
 <body class="bg-cream text-slate-700 antialiased">
@@ -52,7 +59,7 @@
     </a>
     <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-white/90">
       <a href="#home" class="hover:text-gold-400 transition">Home</a>
-      <a href="#produtos" class="hover:text-gold-400 transition">Produtos</a>
+      <a href="#produtos" class="hover:text-gold-400 transition">Vitrine</a>
       <a href="#sobre" class="hover:text-gold-400 transition">Sobre</a>
       <a href="#contato" class="hover:text-gold-400 transition">Contato</a>
     </nav>
@@ -68,7 +75,7 @@
   </div>
   <div id="mobileMenu" class="hidden md:hidden bg-ink/95 backdrop-blur px-5 pb-6 pt-2 text-white">
     <a href="#home" class="block py-3 border-b border-white/10">Home</a>
-    <a href="#produtos" class="block py-3 border-b border-white/10">Produtos</a>
+    <a href="#produtos" class="block py-3 border-b border-white/10">Vitrine</a>
     <a href="#sobre" class="block py-3 border-b border-white/10">Sobre</a>
     <a href="#contato" class="block py-3">Contato</a>
   </div>
@@ -90,10 +97,10 @@
       <p class="mt-6 text-lg sm:text-xl text-white/80 leading-relaxed">
         Os melhores aromas para transformar seu veículo em um verdadeiro luxo.
       </p>
-      <p class="mt-3 text-gold-400 font-medium">Explore nossa coleção de cheirinhos agora!</p>
+      <p class="mt-3 text-gold-400 font-medium">Explore nossa vitrine virtual agora!</p>
       <div class="mt-9 flex flex-col sm:flex-row gap-4">
         <a href="#produtos" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-ink font-semibold shadow-glow hover:scale-105 transition">
-          Veja os Cheirinhos
+          Ver a Vitrine
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
         </a>
         <a href="#contato" class="inline-flex items-center justify-center px-8 py-4 rounded-full border border-white/40 text-white font-semibold hover:bg-white/10 transition">Fale Conosco</a>
@@ -107,18 +114,59 @@
   </div>
 </section>
 
-<!-- PRODUTOS -->
+<!-- VITRINE VIRTUAL -->
 <section id="produtos" class="py-24 bg-cream">
   <div class="max-w-7xl mx-auto px-5 sm:px-8">
     <div class="text-center max-w-3xl mx-auto fade-up">
-      <span class="text-gold-600 font-semibold tracking-widest text-xs uppercase">Coleção Exclusiva</span>
+      <span class="text-gold-600 font-semibold tracking-widest text-xs uppercase">Vitrine Virtual</span>
       <h2 class="mt-3 font-display text-4xl sm:text-5xl font-bold text-ink">Nossos Cheirinhos</h2>
       <div class="mt-5 mx-auto w-20 h-1 rounded bg-gradient-to-r from-gold-400 to-gold-600"></div>
       <p class="mt-6 text-lg text-slate-600 leading-relaxed">
-        Escolha entre uma seleção exclusiva de fragrâncias que vão levar sua experiência de direção a outro nível. Descubra como cada aroma acrescenta um toque especial ao seu veículo.
+        Navegue pela nossa vitrine, filtre por fragrância, favorite seus preferidos e monte seu pedido. Cada aroma acrescenta um toque especial ao seu veículo.
       </p>
     </div>
-    <div id="productGrid" class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+    <!-- Seletor Varejo / Atacado -->
+    <div class="mt-10 flex justify-center fade-up">
+      <div class="inline-flex p-1.5 rounded-full bg-white shadow-soft border border-slate-200">
+        <button type="button" data-mode="varejo" class="mode-btn px-6 py-2.5 rounded-full text-sm font-semibold transition">Varejo</button>
+        <button type="button" data-mode="atacado" class="mode-btn px-6 py-2.5 rounded-full text-sm font-semibold transition">Atacado</button>
+      </div>
+    </div>
+    <p id="modeNote" class="mt-3 text-center text-sm text-slate-500 fade-up"></p>
+
+    <!-- Barra de busca e filtros -->
+    <div class="mt-10 bg-white rounded-3xl shadow-soft p-4 sm:p-5 fade-up">
+      <div class="flex flex-col lg:flex-row gap-4 lg:items-center">
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/></svg>
+          <input id="searchInput" type="search" placeholder="Buscar fragrância..." class="w-full rounded-full border border-slate-200 bg-cream/60 pl-12 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold-500">
+        </div>
+        <select id="sortSelect" class="rounded-full border border-slate-200 bg-cream/60 px-5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500">
+          <option value="destaque">Destaques primeiro</option>
+          <option value="az">Nome (A–Z)</option>
+          <option value="menor">Menor preço</option>
+          <option value="maior">Maior preço</option>
+        </select>
+      </div>
+      <div id="filterBar" class="mt-4 flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+    </div>
+
+    <p id="resultInfo" class="mt-6 text-sm text-slate-500"></p>
+    <div id="productGrid" class="mt-4 grid gap-8 sm:grid-cols-2 lg:grid-cols-3"></div>
+    <div id="emptyState" class="hidden mt-10 text-center bg-white rounded-3xl shadow-soft p-12">
+      <p class="font-display text-2xl font-bold text-ink">Nenhum cheirinho encontrado</p>
+      <p class="mt-2 text-slate-500">Tente outro filtro ou fale com a gente pelo WhatsApp.</p>
+      <button id="clearFilters" class="mt-6 px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-night transition">Limpar filtros</button>
+    </div>
+
+    <!-- CTA atacado -->
+    <div class="mt-16 relative overflow-hidden rounded-3xl bg-ink p-8 sm:p-12 text-center fade-up">
+      <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-gold-500/15 blur-3xl"></div>
+      <h3 class="relative font-display text-3xl sm:text-4xl font-bold text-white">Quer revender nossos cheirinhos?</h3>
+      <p class="relative mt-3 text-white/70 max-w-2xl mx-auto">Condições especiais para atacado em todo o Brasil. Fale com a nossa equipe e receba a tabela completa.</p>
+      <a href="https://wa.me/5516993916988?text=Ol%C3%A1!%20Tenho%20interesse%20em%20comprar%20no%20atacado." target="_blank" rel="noopener" class="relative mt-7 inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-ink font-semibold shadow-glow hover:scale-105 transition">Solicitar tabela de atacado</a>
+    </div>
   </div>
 </section>
 
@@ -267,7 +315,7 @@
       <h4 class="font-display text-lg text-white font-semibold">Links Rápidos</h4>
       <ul class="mt-4 space-y-2 text-sm">
         <li><a href="#home" class="hover:text-gold-400 transition">Home</a></li>
-        <li><a href="#produtos" class="hover:text-gold-400 transition">Produtos</a></li>
+        <li><a href="#produtos" class="hover:text-gold-400 transition">Vitrine</a></li>
         <li><a href="#sobre" class="hover:text-gold-400 transition">Sobre</a></li>
         <li><a href="#contato" class="hover:text-gold-400 transition">Contato</a></li>
       </ul>
@@ -283,7 +331,7 @@
           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3Z"/></svg>
         </a>
         <a href="https://wa.me/5516993916988" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-white/10 hover:bg-gold-500 hover:text-ink flex items-center justify-center transition">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.200-.4-2.300-1.400-.8-.8-1.400-1.700-1.600-2-.2-.3 0-.4.100-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.600-.9-2.200-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.500s1.100 2.900 1.200 3.100c.1.200 2.100 3.200 5.100 4.500 2.500 1 3 .8 3.500.7.600-.1 1.700-.7 2-1.400.2-.7.2-1.300.2-1.400-.1-.2-.3-.3-.6-.4ZM12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2Z"/></svg>
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.500s1.100 2.900 1.200 3.100c.1.200 2.100 3.200 5.100 4.500 2.500 1 3 .8 3.500.7.600-.1 1.700-.7 2-1.400.2-.7.2-1.300.2-1.400-.1-.2-.3-.3-.6-.4ZM12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2Z"/></svg>
         </a>
       </div>
     </div>
@@ -300,32 +348,48 @@
 
 <!-- WHATSAPP FLUTUANTE -->
 <a href="https://wa.me/5516993916988?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Falar no WhatsApp" class="wa-pulse fixed bottom-5 right-5 z-50 w-16 h-16 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl hover:scale-110 transition">
-  <svg class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.200-.4-2.300-1.400-.8-.8-1.400-1.700-1.600-2-.2-.3 0-.4.100-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.600-.9-2.200-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.500s1.100 2.900 1.200 3.100c.1.200 2.100 3.200 5.100 4.500 2.500 1 3 .8 3.500.7.600-.1 1.700-.7 2-1.400.2-.7.2-1.300.2-1.400-.1-.2-.3-.3-.6-.4ZM12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2Z"/></svg>
+  <svg class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.500s1.100 2.900 1.200 3.100c.1.200 2.100 3.200 5.100 4.500 2.500 1 3 .8 3.500.7.600-.1 1.700-.7 2-1.400.2-.7.2-1.300.2-1.400-.1-.2-.3-.3-.6-.4ZM12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2Z"/></svg>
 </a>
 
 <!-- CARRINHO (drawer) -->
 <div id="cartOverlay" class="hidden fixed inset-0 z-[60] bg-black/60"></div>
 <aside id="cartDrawer" class="fixed top-0 right-0 z-[70] h-full w-full max-w-md bg-white shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
   <div class="flex items-center justify-between p-6 border-b">
-    <h3 class="font-display text-2xl font-bold text-ink">Seu Carrinho</h3>
+    <div>
+      <h3 class="font-display text-2xl font-bold text-ink">Seu Pedido</h3>
+      <p id="cartMode" class="text-xs text-slate-500 mt-1"></p>
+    </div>
     <button id="cartClose" class="w-9 h-9 rounded-full hover:bg-slate-100 text-2xl leading-none" aria-label="Fechar">&times;</button>
   </div>
   <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
   <div class="p-6 border-t">
+    <div id="cartTotalRow" class="hidden mb-4 flex items-center justify-between text-sm">
+      <span class="text-slate-500">Total estimado</span>
+      <span id="cartTotal" class="font-display text-xl font-bold text-ink"></span>
+    </div>
     <a id="cartCheckout" href="#" target="_blank" rel="noopener" class="block text-center w-full py-4 rounded-full bg-[#25D366] text-white font-semibold shadow-soft hover:brightness-95 transition">Finalizar pedido pelo WhatsApp</a>
+    <button id="cartClear" class="mt-3 w-full text-xs text-slate-500 underline">Esvaziar pedido</button>
   </div>
 </aside>
 
+<!-- QUICK VIEW -->
+<div id="quickModal" class="hidden fixed inset-0 z-[85] bg-black/70 items-center justify-center p-4">
+  <div id="quickBox" class="pop-in bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[92vh] overflow-y-auto relative">
+    <button id="quickClose" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white shadow text-2xl leading-none" aria-label="Fechar">&times;</button>
+    <div id="quickContent" class="grid md:grid-cols-2"></div>
+  </div>
+</div>
+
 <!-- TOAST -->
-<div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[80] px-6 py-3 rounded-full bg-ink text-white text-sm shadow-soft opacity-0 pointer-events-none transition-opacity duration-300"></div>
+<div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[95] px-6 py-3 rounded-full bg-ink text-white text-sm shadow-soft opacity-0 pointer-events-none transition-opacity duration-300"></div>
 
 <!-- ADMIN MODAL -->
 <div id="adminModal" class="hidden fixed inset-0 z-[90] bg-black/70 items-center justify-center p-4">
   <div class="bg-white rounded-3xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto">
-    <div class="flex items-center justify-between p-6 border-b sticky top-0 bg-white rounded-t-3xl">
+    <div class="flex items-center justify-between p-6 border-b sticky top-0 bg-white rounded-t-3xl z-10">
       <div>
         <h3 class="font-display text-2xl font-bold text-ink">Painel do Administrador</h3>
-        <p class="text-sm text-slate-500">Adicione, edite ou remova produtos a qualquer momento.</p>
+        <p class="text-sm text-slate-500">Adicione, edite ou remova produtos da vitrine. As alterações ficam salvas neste navegador.</p>
       </div>
       <button id="adminClose" class="w-9 h-9 rounded-full hover:bg-slate-100 text-2xl leading-none" aria-label="Fechar">&times;</button>
     </div>
@@ -339,6 +403,21 @@
         <div>
           <label class="text-sm font-medium text-ink" for="pDesc">Descrição</label>
           <textarea id="pDesc" required rows="3" class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold-500" placeholder="Descreva a fragrância"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-sm font-medium text-ink" for="pCat">Categoria</label>
+            <input id="pCat" list="catList" required class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold-500" placeholder="Ex.: Doces">
+            <datalist id="catList"></datalist>
+          </div>
+          <div>
+            <label class="text-sm font-medium text-ink" for="pPrice">Preço (R$)</label>
+            <input id="pPrice" type="number" min="0" step="0.01" class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold-500" placeholder="Opcional">
+          </div>
+        </div>
+        <div>
+          <label class="text-sm font-medium text-ink" for="pTag">Selo (opcional)</label>
+          <input id="pTag" class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold-500" placeholder="Ex.: Mais vendido, Novo, Promoção">
         </div>
         <div>
           <label class="text-sm font-medium text-ink" for="pImg">URL da imagem</label>
@@ -360,28 +439,424 @@
 
 <script>
   const WA_NUMBER = '5516993916988';
-  const STORE_KEY = 'agimports_products_v1';
+  const STORE_KEY = 'agimports_products_v2';
+  const FAV_KEY = 'agimports_favs_v1';
   const FALLBACK_IMG = 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80';
 
   const defaultProducts = [
-    { id: 1, name: 'Cheirinho de Carro Novo', desc: 'Sinta a frescura do carro recém-saído da concessionária.', img: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=900&q=80', tag: 'Mais vendido' },
-    { id: 2, name: 'Cheirinho de Baunilha', desc: 'Um toque doce que traz conforto para cada viagem.', img: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=80', tag: '' },
-    { id: 3, name: 'Cheirinho de Lavanda', desc: 'Relaxe e aproveite a suavidade da lavanda enquanto dirige.', img: 'https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=900&q=80', tag: '' }
+    { id: 1, name: 'Cheirinho de Carro Novo', desc: 'Sinta a frescura do carro recém-saído da concessionária. Nosso aroma carro-chefe, ideal para quem ama o cheiro de zero quilômetro.', img: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=900&q=80', cat: 'Carro Novo', tag: 'Mais vendido', price: null },
+    { id: 2, name: 'Cheirinho de Baunilha', desc: 'Um toque doce que traz conforto para cada viagem, com fixação duradoura.', img: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=80', cat: 'Doces', tag: '', price: null },
+    { id: 3, name: 'Cheirinho de Lavanda', desc: 'Relaxe e aproveite a suavidade da lavanda enquanto dirige.', img: 'https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=900&q=80', cat: 'Florais', tag: '', price: null },
+    { id: 4, name: 'Cheirinho Black Luxury', desc: 'Fragrância intensa e sofisticada, inspirada nos interiores dos carros de luxo.', img: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=80', cat: 'Amadeirados', tag: 'Premium', price: null },
+    { id: 5, name: 'Cheirinho Ocean Fresh', desc: 'Brisa marinha refrescante que deixa o ambiente leve e revigorante.', img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80', cat: 'Frescos', tag: '', price: null },
+    { id: 6, name: 'Cheirinho Jardim de Flores', desc: 'Notas florais delicadas que perfumam o carro com elegância.', img: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80', cat: 'Florais', tag: 'Novo', price: null },
+    { id: 7, name: 'Cheirinho Madeira Nobre', desc: 'Aroma amadeirado marcante, sofisticado e perfeito para o dia a dia.', img: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=900&q=80', cat: 'Amadeirados', tag: '', price: null },
+    { id: 8, name: 'Cheirinho Cítrico Sport', desc: 'Energia cítrica e vibrante para manter o carro sempre fresquinho.', img: 'https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&fit=crop&w=900&q=80', cat: 'Frescos', tag: '', price: null },
+    { id: 9, name: 'Cheirinho Caramelo Gourmet', desc: 'Doçura envolvente com notas de caramelo para uma viagem aconchegante.', img: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=80', cat: 'Doces', tag: '', price: null }
   ];
 
   let products = load();
-  let cart = [];
+  let favs = loadFavs();
+  let cart = {};              // { id: qty }
+  let state = { cat: 'Todos', q: '', sort: 'destaque', mode: 'varejo' };
 
+  // ===== Utilidades =====
   function load() {
     try { const s = JSON.parse(localStorage.getItem(STORE_KEY)); if (Array.isArray(s) && s.length) return s; } catch (e) {}
     return JSON.parse(JSON.stringify(defaultProducts));
   }
   function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(products)); } catch (e) {} }
-  function esc(str) { return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-  function safeUrl(u) { return /^https?:\/\//i.test(u) ? u : FALLBACK_IMG; }
+  function loadFavs() { try { const f = JSON.parse(localStorage.getItem(FAV_KEY)); if (Array.isArray(f)) return f; } catch (e) {} return []; }
+  function saveFavs() { try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (e) {} }
+  function esc(str) { return String(str == null ? '' : str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : FALLBACK_IMG; }
+  function money(v) { return Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function $(id) { return document.getElementById(id); }
+  function getP(id) { return products.find(p => p.id === Number(id)); }
 
-  // ===== Render produtos =====
+  let toastTimer;
+  function toast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.remove('opacity-0');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.add('opacity-0'), 2200);
+  }
+
+  const imgAttr = 'onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'"';
+  const heartSvg = (on) => `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>`;
+
+  // ===== Filtros =====
+  function categories() {
+    const set = [];
+    products.forEach(p => { if (p.cat && !set.includes(p.cat)) set.push(p.cat); });
+    return set;
+  }
+
+  function renderFilters() {
+    const bar = $('filterBar');
+    const chips = ['Todos', ...categories(), '♥ Favoritos'];
+    if (!chips.includes(state.cat)) state.cat = 'Todos';
+    bar.innerHTML = chips.map(c => {
+      const count = c === 'Todos' ? products.length : c === '♥ Favoritos' ? products.filter(p => favs.includes(p.id)).length : products.filter(p => p.cat === c).length;
+      const active = state.cat === c;
+      return `<button type="button" data-cat="${esc(c)}" class="shrink-0 px-5 py-2.5 rounded-full border text-sm font-semibold transition ${active ? 'chip-active' : 'border-slate-200 bg-white text-slate-600 hover:border-gold-500 hover:text-ink'}">${esc(c)} <span class="opacity-60 font-medium">(${count})</span></button>`;
+    }).join('');
+    $('catList').innerHTML = categories().map(c => `<option value="${esc(c)}">`).join('');
+  }
+
+  function filtered() {
+    let list = products.filter(p => {
+      if (state.cat === '♥ Favoritos' && !favs.includes(p.id)) return false;
+      if (state.cat !== 'Todos' && state.cat !== '♥ Favoritos' && p.cat !== state.cat) return false;
+      if (state.q) {
+        const hay = norm(p.name + ' ' + p.desc + ' ' + p.cat);
+        if (!hay.includes(norm(state.q))) return false;
+      }
+      return true;
+    });
+    if (state.sort === 'az') list.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+    else if (state.sort === 'menor') list.sort((a, b) => (a.price == null ? Infinity : a.price) - (b.price == null ? Infinity : b.price));
+    else if (state.sort === 'maior') list.sort((a, b) => (b.price == null ? -1 : b.price) - (a.price == null ? -1 : a.price));
+    else list.sort((a, b) => (b.tag ? 1 : 0) - (a.tag ? 1 : 0));
+    return list;
+  }
+
+  // ===== Render vitrine =====
+  function priceHtml(p) {
+    if (state.mode === 'atacado') return `<span class="text-sm font-semibold text-gold-600">Preço de atacado sob consulta</span>`;
+    return p.price != null && p.price !== '' ? `<span class="font-display text-2xl font-bold text-ink">${money(p.price)}</span>` : `<span class="text-sm font-semibold text-gold-600">Consulte o valor</span>`;
+  }
+
   function renderProducts() {
-    const grid = document.getElementById('productGrid');
-    grid.innerHTML = products.map(p => `
-      <article class="fade-up show group bg-white rounded-3xl overflow-hidden shadow-soft hover:
+    renderFilters();
+    const list = filtered();
+    const grid = $('productGrid');
+    $('emptyState').classList.toggle('hidden', list.length > 0);
+    $('resultInfo').textContent = list.length + (list.length === 1 ? ' cheirinho encontrado' : ' cheirinhos encontrados');
+    grid.innerHTML = list.map(p => {
+      const fav = favs.includes(p.id);
+      const qty = cart[p.id] || 0;
+      return `
+      <article class="fade-up show group bg-white rounded-3xl overflow-hidden shadow-soft hover:-translate-y-2 hover:shadow-2xl transition duration-300 flex flex-col">
+        <div class="relative h-64 overflow-hidden bg-slate-100">
+          <img src="${esc(safeUrl(p.img))}" alt="${esc(p.name)}" loading="lazy" ${imgAttr} class="w-full h-full object-cover group-hover:scale-110 transition duration-700 cursor-pointer" data-action="view" data-id="${p.id}">
+          <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink/50 to-transparent pointer-events-none"></div>
+          ${p.tag ? `<span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-ink text-xs font-bold shadow-glow">${esc(p.tag)}</span>` : ''}
+          <button type="button" data-action="fav" data-id="${p.id}" aria-label="Favoritar" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur flex items-center justify-center transition hover:scale-110 ${fav ? 'text-red-500' : 'text-slate-500'}">${heartSvg(fav)}</button>
+          <button type="button" data-action="view" data-id="${p.id}" class="absolute bottom-4 left-1/2 -translate-x-1/2 px-5 py-2 rounded-full bg-white/95 text-ink text-xs font-semibold shadow opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition duration-300">Visualização rápida</button>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <span class="text-xs font-semibold tracking-widest uppercase text-gold-600">${esc(p.cat)}</span>
+          <h3 class="mt-2 font-display text-xl font-semibold text-ink">${esc(p.name)}</h3>
+          <p class="mt-2 text-slate-600 leading-relaxed clamp-2">${esc(p.desc)}</p>
+          <div class="mt-4">${priceHtml(p)}</div>
+          <div class="mt-5 pt-5 border-t border-slate-100 flex gap-3 mt-auto">
+            <button type="button" data-action="view" data-id="${p.id}" class="flex-1 py-3 rounded-full border border-slate-300 text-sm font-semibold text-ink hover:border-gold-500 transition">Detalhes</button>
+            <button type="button" data-action="add" data-id="${p.id}" class="flex-1 py-3 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-ink text-sm font-semibold shadow-glow hover:scale-105 transition">${qty ? 'Adicionar +1 (' + qty + ')' : 'Adicionar'}</button>
+          </div>
+        </div>
+      </article>`;
+    }).join('');
+  }
+
+  function renderMode() {
+    document.querySelectorAll('.mode-btn').forEach(b => {
+      const on = b.dataset.mode === state.mode;
+      b.className = 'mode-btn px-6 py-2.5 rounded-full text-sm font-semibold transition ' + (on ? 'chip-active' : 'text-slate-600 hover:text-ink');
+    });
+    $('modeNote').textContent = state.mode === 'atacado'
+      ? 'Modo atacado: monte sua lista e receba a tabela com condições especiais para revenda pelo WhatsApp.'
+      : 'Modo varejo: escolha seus cheirinhos e finalize o pedido rapidamente pelo WhatsApp.';
+    $('cartMode').textContent = 'Modalidade: ' + (state.mode === 'atacado' ? 'Atacado' : 'Varejo');
+  }
+
+  // ===== Favoritos =====
+  function toggleFav(id) {
+    id = Number(id);
+    const i = favs.indexOf(id);
+    if (i >= 0) { favs.splice(i, 1); toast('Removido dos favoritos'); }
+    else { favs.push(id); toast('Adicionado aos favoritos ♥'); }
+    saveFavs();
+    renderProducts();
+    if (!$('quickModal').classList.contains('hidden')) openQuick(id);
+  }
+
+  // ===== Carrinho =====
+  function cartCount() { return Object.values(cart).reduce((a, b) => a + b, 0); }
+
+  function addToCart(id, n) {
+    id = Number(id);
+    cart[id] = (cart[id] || 0) + (n || 1);
+    renderCart();
+    renderProducts();
+    toast('Adicionado ao pedido ✔');
+  }
+
+  function setQty(id, delta) {
+    id = Number(id);
+    cart[id] = (cart[id] || 0) + delta;
+    if (cart[id] <= 0) delete cart[id];
+    renderCart();
+    renderProducts();
+  }
+
+  function buildMessage(items) {
+    const head = state.mode === 'atacado'
+      ? 'Olá! Gostaria de um orçamento de *ATACADO* na AG Imports:'
+      : 'Olá! Gostaria de fazer um pedido de *VAREJO* na AG Imports:';
+    const lines = items.map(i => `• ${i.qty}x ${i.p.name}` + (i.p.price != null && state.mode === 'varejo' ? ` (${money(i.p.price)})` : ''));
+    return head + '\n\n' + lines.join('\n') + '\n\nAguardo retorno. Obrigado!';
+  }
+
+  function renderCart() {
+    $('cartCount').textContent = cartCount();
+    const items = Object.keys(cart).map(id => ({ p: getP(id), qty: cart[id] })).filter(i => i.p);
+    const box = $('cartItems');
+    if (!items.length) {
+      box.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center text-slate-500 py-16"><p class="font-display text-xl font-semibold text-ink">Seu pedido está vazio</p><p class="mt-2 text-sm">Explore a vitrine e adicione seus cheirinhos favoritos.</p></div>`;
+      $('cartCheckout').href = '#';
+      $('cartTotalRow').classList.add('hidden');
+      return;
+    }
+    box.innerHTML = items.map(({ p, qty }) => `
+      <div class="flex gap-4 p-3 rounded-2xl bg-cream/70">
+        <img src="${esc(safeUrl(p.img))}" alt="${esc(p.name)}" ${imgAttr} class="w-20 h-20 rounded-xl object-cover">
+        <div class="flex-1 min-w-0">
+          <p class="font-semibold text-ink leading-tight">${esc(p.name)}</p>
+          <p class="text-xs text-slate-500 mt-1">${p.price != null && state.mode === 'varejo' ? money(p.price) : 'Sob consulta'}</p>
+          <div class="mt-2 inline-flex items-center rounded-full bg-white border border-slate-200">
+            <button type="button" data-cart="minus" data-id="${p.id}" class="w-8 h-8 text-lg leading-none hover:text-gold-600" aria-label="Diminuir">−</button>
+            <span class="w-8 text-center text-sm font-semibold">${qty}</span>
+            <button type="button" data-cart="plus" data-id="${p.id}" class="w-8 h-8 text-lg leading-none hover:text-gold-600" aria-label="Aumentar">+</button>
+          </div>
+        </div>
+        <button type="button" data-cart="remove" data-id="${p.id}" class="self-start text-slate-400 hover:text-red-500 text-xl leading-none" aria-label="Remover">&times;</button>
+      </div>`).join('');
+    $('cartCheckout').href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(buildMessage(items));
+    const priced = items.every(i => i.p.price != null && i.p.price !== '');
+    const row = $('cartTotalRow');
+    if (priced && state.mode === 'varejo') {
+      row.classList.remove('hidden');
+      $('cartTotal').textContent = money(items.reduce((s, i) => s + i.p.price * i.qty, 0));
+    } else row.classList.add('hidden');
+  }
+
+  function openCart() { $('cartOverlay').classList.remove('hidden'); $('cartDrawer').classList.remove('translate-x-full'); }
+  function closeCart() { $('cartOverlay').classList.add('hidden'); $('cartDrawer').classList.add('translate-x-full'); }
+
+  // ===== Quick view =====
+  let quickId = null;
+  function openQuick(id) {
+    const p = getP(id);
+    if (!p) return;
+    quickId = p.id;
+    const fav = favs.includes(p.id);
+    const msg = (state.mode === 'atacado' ? 'Olá! Tenho interesse em comprar no atacado: ' : 'Olá! Tenho interesse neste cheirinho: ') + p.name;
+    $('quickContent').innerHTML = `
+      <div class="relative h-72 md:h-full min-h-[320px] bg-slate-100">
+        <img src="${esc(safeUrl(p.img))}" alt="${esc(p.name)}" ${imgAttr} class="absolute inset-0 w-full h-full object-cover">
+        ${p.tag ? `<span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-ink text-xs font-bold shadow-glow">${esc(p.tag)}</span>` : ''}
+      </div>
+      <div class="p-8 sm:p-10 flex flex-col">
+        <span class="text-xs font-semibold tracking-widest uppercase text-gold-600">${esc(p.cat)}</span>
+        <h3 class="mt-2 font-display text-3xl font-bold text-ink">${esc(p.name)}</h3>
+        <div class="mt-2 w-16 h-1 rounded bg-gradient-to-r from-gold-400 to-gold-600"></div>
+        <p class="mt-5 text-slate-600 leading-relaxed">${esc(p.desc)}</p>
+        <ul class="mt-5 space-y-2 text-sm text-slate-600">
+          <li class="flex gap-2"><span class="text-gold-500">✔</span> Ingredientes premium</li>
+          <li class="flex gap-2"><span class="text-gold-500">✔</span> Entrega para todo o Brasil</li>
+          <li class="flex gap-2"><span class="text-gold-500">✔</span> Disponível no varejo e no atacado</li>
+        </ul>
+        <div class="mt-6">${priceHtml(p)}</div>
+        <div class="mt-auto pt-8 flex flex-col gap-3">
+          <button type="button" data-qaction="add" class="w-full py-3.5 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-ink font-semibold shadow-glow hover:scale-[1.02] transition">Adicionar ao pedido</button>
+          <a href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" class="w-full text-center py-3.5 rounded-full bg-[#25D366] text-white font-semibold hover:brightness-95 transition">Pedir pelo WhatsApp</a>
+          <button type="button" data-qaction="fav" class="w-full py-3 rounded-full border border-slate-300 text-sm font-semibold ${fav ? 'text-red-500' : 'text-ink'} hover:border-gold-500 transition">${fav ? '♥ Nos favoritos' : '♡ Adicionar aos favoritos'}</button>
+        </div>
+      </div>`;
+    const m = $('quickModal');
+    m.classList.remove('hidden'); m.classList.add('flex');
+    document.body.classList.add('lock');
+  }
+  function closeQuick() {
+    const m = $('quickModal');
+    m.classList.add('hidden'); m.classList.remove('flex');
+    if ($('adminModal').classList.contains('hidden')) document.body.classList.remove('lock');
+  }
+
+  // ===== Admin =====
+  function renderAdmin() {
+    $('adminList').innerHTML = products.map(p => `
+      <li class="flex items-center gap-3 p-3 rounded-2xl border border-slate-200">
+        <img src="${esc(safeUrl(p.img))}" alt="" ${imgAttr} class="w-14 h-14 rounded-xl object-cover">
+        <div class="flex-1 min-w-0">
+          <p class="font-semibold text-ink text-sm truncate">${esc(p.name)}</p>
+          <p class="text-xs text-slate-500 truncate">${esc(p.cat)}${p.price != null && p.price !== '' ? ' · ' + money(p.price) : ''}</p>
+        </div>
+        <button type="button" data-aedit="${p.id}" class="text-xs px-3 py-1.5 rounded-full border border-slate-300 hover:border-gold-500">Editar</button>
+        <button type="button" data-adel="${p.id}" class="text-xs px-3 py-1.5 rounded-full border border-red-200 text-red-600 hover:bg-red-50">Excluir</button>
+      </li>`).join('') || '<li class="text-sm text-slate-500">Nenhum produto cadastrado.</li>';
+  }
+  function resetForm() {
+    $('adminForm').reset();
+    $('pId').value = '';
+    $('pSubmit').textContent = 'Adicionar produto';
+    $('pCancel').classList.add('hidden');
+  }
+  function openAdmin() {
+    const m = $('adminModal');
+    m.classList.remove('hidden'); m.classList.add('flex');
+    document.body.classList.add('lock');
+    renderAdmin();
+  }
+  function closeAdmin() {
+    const m = $('adminModal');
+    m.classList.add('hidden'); m.classList.remove('flex');
+    document.body.classList.remove('lock');
+    resetForm();
+  }
+
+  // ===== Eventos =====
+  document.addEventListener('DOMContentLoaded', () => {
+    $('year').textContent = new Date().getFullYear();
+
+    // Header
+    const header = $('header');
+    const onScroll = () => {
+      if (window.scrollY > 40) header.classList.add('bg-ink/95', 'backdrop-blur', 'shadow-lg');
+      else header.classList.remove('bg-ink/95', 'backdrop-blur', 'shadow-lg');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    $('menuBtn').addEventListener('click', () => $('mobileMenu').classList.toggle('hidden'));
+    $('mobileMenu').querySelectorAll('a').forEach(a => a.addEventListener('click', () => $('mobileMenu').classList.add('hidden')));
+
+    // Animação de entrada
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+    // Vitrine: filtros
+    $('filterBar').addEventListener('click', e => {
+      const b = e.target.closest('[data-cat]'); if (!b) return;
+      state.cat = b.dataset.cat; renderProducts();
+    });
+    $('searchInput').addEventListener('input', e => { state.q = e.target.value.trim(); renderProducts(); });
+    $('sortSelect').addEventListener('change', e => { state.sort = e.target.value; renderProducts(); });
+    $('clearFilters').addEventListener('click', () => {
+      state = { ...state, cat: 'Todos', q: '', sort: 'destaque' };
+      $('searchInput').value = ''; $('sortSelect').value = 'destaque';
+      renderProducts();
+    });
+    document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => {
+      state.mode = b.dataset.mode; renderMode(); renderProducts(); renderCart();
+    }));
+
+    // Vitrine: ações dos cards
+    $('productGrid').addEventListener('click', e => {
+      const el = e.target.closest('[data-action]'); if (!el) return;
+      const id = el.dataset.id;
+      if (el.dataset.action === 'add') addToCart(id);
+      else if (el.dataset.action === 'fav') toggleFav(id);
+      else if (el.dataset.action === 'view') openQuick(id);
+    });
+
+    // Quick view
+    $('quickClose').addEventListener('click', closeQuick);
+    $('quickModal').addEventListener('click', e => { if (e.target === $('quickModal')) closeQuick(); });
+    $('quickContent').addEventListener('click', e => {
+      const b = e.target.closest('[data-qaction]'); if (!b || quickId == null) return;
+      if (b.dataset.qaction === 'add') { addToCart(quickId); closeQuick(); openCart(); }
+      else if (b.dataset.qaction === 'fav') toggleFav(quickId);
+    });
+
+    // Carrinho
+    $('cartBtn').addEventListener('click', openCart);
+    $('cartClose').addEventListener('click', closeCart);
+    $('cartOverlay').addEventListener('click', closeCart);
+    $('cartClear').addEventListener('click', () => { cart = {}; renderCart(); renderProducts(); });
+    $('cartItems').addEventListener('click', e => {
+      const b = e.target.closest('[data-cart]'); if (!b) return;
+      const id = b.dataset.id;
+      if (b.dataset.cart === 'plus') setQty(id, 1);
+      else if (b.dataset.cart === 'minus') setQty(id, -1);
+      else { delete cart[Number(id)]; renderCart(); renderProducts(); }
+    });
+    $('cartCheckout').addEventListener('click', e => {
+      if (!cartCount()) { e.preventDefault(); toast('Adicione ao menos um cheirinho ao pedido'); }
+    });
+
+    // Admin
+    $('adminOpen').addEventListener('click', openAdmin);
+    $('adminClose').addEventListener('click', closeAdmin);
+    $('adminModal').addEventListener('click', e => { if (e.target === $('adminModal')) closeAdmin(); });
+    $('pCancel').addEventListener('click', resetForm);
+    $('adminForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const priceRaw = $('pPrice').value;
+      const data = {
+        name: $('pName').value.trim(),
+        desc: $('pDesc').value.trim(),
+        cat: $('pCat').value.trim(),
+        tag: $('pTag').value.trim(),
+        img: $('pImg').value.trim() || FALLBACK_IMG,
+        price: priceRaw === '' ? null : Number(priceRaw)
+      };
+      const id = $('pId').value;
+      if (id) {
+        const i = products.findIndex(p => p.id === Number(id));
+        if (i >= 0) products[i] = { ...products[i], ...data };
+        toast('Produto atualizado');
+      } else {
+        const nextId = products.reduce((m, p) => Math.max(m, p.id), 0) + 1;
+        products.push({ id: nextId, ...data });
+        toast('Produto adicionado à vitrine');
+      }
+      save(); resetForm(); renderAdmin(); renderProducts(); renderCart();
+    });
+    $('adminList').addEventListener('click', e => {
+      const ed = e.target.closest('[data-aedit]');
+      const del = e.target.closest('[data-adel]');
+      if (ed) {
+        const p = getP(ed.dataset.aedit); if (!p) return;
+        $('pId').value = p.id; $('pName').value = p.name; $('pDesc').value = p.desc;
+        $('pCat').value = p.cat || ''; $('pTag').value = p.tag || '';
+        $('pImg').value = p.img || ''; $('pPrice').value = p.price == null ? '' : p.price;
+        $('pSubmit').textContent = 'Salvar alterações';
+        $('pCancel').classList.remove('hidden');
+        $('pName').focus();
+      } else if (del) {
+        const id = Number(del.dataset.adel);
+        if (!confirm('Excluir este produto da vitrine?')) return;
+        products = products.filter(p => p.id !== id);
+        favs = favs.filter(f => f !== id); saveFavs();
+        delete cart[id];
+        save(); renderAdmin(); renderProducts(); renderCart();
+        toast('Produto removido');
+      }
+    });
+    $('pReset').addEventListener('click', () => {
+      if (!confirm('Restaurar os produtos originais? Suas alterações serão perdidas.')) return;
+      products = JSON.parse(JSON.stringify(defaultProducts));
+      save(); cart = {}; resetForm(); renderAdmin(); renderProducts(); renderCart();
+      toast('Produtos originais restaurados');
+    });
+
+    // Teclado
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      if (!$('quickModal').classList.contains('hidden')) closeQuick();
+      else if (!$('adminModal').classList.contains('hidden')) closeAdmin();
+      else closeCart();
+    });
+
+    // Início
+    renderMode();
+    renderProducts();
+    renderCart();
+  });
+</script>
+</body>
+</html>
